@@ -1,0 +1,12 @@
+{%- assign entry = include.entry -%}
+<article>
+  <h1>{{ entry.title }}</h1>
+  {% if entry.collection == "drafts" %}
+  <p class="post-meta"><span class="draft-badge">Draft</span></p>
+  {% elsif entry.date %}
+  <p class="post-meta">{{ entry.date | date: "%B %-d, %Y" }}</p>
+  {% endif %}
+  <div class="post-body">
+{{ include.body }}
+  </div>
+</article>
