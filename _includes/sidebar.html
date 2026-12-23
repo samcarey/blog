@@ -1,0 +1,25 @@
+{%- comment -%} Draft pages list drafts; every other page lists published posts only. {%- endcomment -%}
+{%- if include.drafts -%}{%- assign entries = site.drafts -%}{%- else -%}{%- assign entries = site.posts -%}{%- endif -%}
+<aside class="sidebar">
+  <header class="sidebar-head">
+    <a class="site-title" href="{{ site.baseurl }}/">{{ site.title }}</a>
+    <p>{{ site.description }}</p>
+    {% include theme-toggle.html %}
+  </header>
+  {% if include.drafts %}<p class="sidebar-label">Drafts: works in progress</p>{% endif %}
+  <nav aria-label="{% if include.drafts %}Drafts{% else %}Posts{% endif %}">
+    <ul class="entry-list">
+      {% for entry in entries %}
+      <li>
+        <a href="{{ entry.url | prepend: site.baseurl }}"{% if entry.url == page.url %} aria-current="page"{% elsif page.view == "list" and forloop.first %} class="is-open"{% endif %}>
+          <span class="entry-title">{{ entry.title }}</span>
+          {% unless include.drafts %}<span class="entry-date">{{ entry.date | date: "%B %-d, %Y" }}</span>{% endunless %}
+          {%- comment -%} A draft's own excerpt is just its heading, so take the first paragraph instead. {%- endcomment -%}
+          {%- assign summary = entry.content | markdownify | split: "</h1>" | last | split: "</p>" | first | strip_html | strip | truncatewords: 30 %}
+          {% if summary != "" %}<span class="entry-excerpt">{{ summary }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</aside>

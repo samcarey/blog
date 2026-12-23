@@ -1,11 +1,16 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title }}</h1>
-  <div class="post-meta">
-    {% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}
-    {% if page.collection == "drafts" %}<span class="draft-badge">Draft</span>{% endif %}
-  </div>
-  {{ content }}
-</article>
+{% include article.html entry=page body=content %}
+{%- comment -%} Posts are listed newest first, drafts in collection order. {%- endcomment -%}
+{%- if page.collection == "drafts" -%}
+  {%- assign above = page.previous -%}{%- assign below = page.next -%}
+{%- else -%}
+  {%- assign above = page.next -%}{%- assign below = page.previous -%}
+{%- endif -%}
+{% if above or below %}
+<nav class="pager" aria-label="More">
+  {% if above %}<a href="{{ above.url | prepend: site.baseurl }}">&larr; {{ above.title }}</a>{% else %}<span></span>{% endif %}
+  {% if below %}<a href="{{ below.url | prepend: site.baseurl }}">{{ below.title }} &rarr;</a>{% endif %}
+</nav>
+{% endif %}
